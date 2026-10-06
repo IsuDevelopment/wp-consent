@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.3.0\n"
+"Project-Id-Version: IsuDev Consent 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/isudev-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-29T20:52:21+00:00\n"
+"POT-Creation-Date: 2026-10-06T21:20:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: isudev-consent\n"
@@ -39,173 +39,212 @@ msgstr ""
 msgid "https://isudev.pl"
 msgstr ""
 
-#: includes/log.php:178
+#: includes/log.php:187
 msgid "No choices recorded in the last 30 days."
 msgstr ""
 
-#: includes/log.php:183
+#: includes/log.php:192
 msgid "Accepted all"
 msgstr ""
 
-#: includes/log.php:184
+#: includes/log.php:193
 msgid "Rejected all"
 msgstr ""
 
-#: includes/log.php:185
+#: includes/log.php:194
 msgid "Custom choice"
 msgstr ""
 
-#: includes/log.php:188
+#: includes/log.php:197
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/settings.php:52
+#: includes/settings.php:59
 msgid "We use cookies"
 msgstr ""
 
-#: includes/settings.php:53
+#: includes/settings.php:60
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr ""
 
-#: includes/settings.php:54
+#: includes/settings.php:61
 msgid "Accept all"
 msgstr ""
 
-#: includes/settings.php:55
+#: includes/settings.php:62
 msgid "Reject all"
 msgstr ""
 
-#: includes/settings.php:56
-#: includes/settings.php:127
+#: includes/settings.php:63
+#: includes/settings.php:261
 msgid "Settings"
 msgstr ""
 
-#: includes/settings.php:57
+#: includes/settings.php:64
 msgid "Save choices"
 msgstr ""
 
-#: includes/settings.php:58
+#: includes/settings.php:65
 msgid "Allow all"
 msgstr ""
 
-#: includes/settings.php:59
+#: includes/settings.php:66
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr ""
 
-#: includes/settings.php:60
+#: includes/settings.php:67
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/settings.php:61
+#: includes/settings.php:68
 msgid "Necessary"
 msgstr ""
 
-#: includes/settings.php:62
+#: includes/settings.php:69
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr ""
 
-#: includes/settings.php:63
+#: includes/settings.php:70
 msgid "Preferences"
 msgstr ""
 
-#: includes/settings.php:64
+#: includes/settings.php:71
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr ""
 
-#: includes/settings.php:65
+#: includes/settings.php:72
 msgid "Analytics"
 msgstr ""
 
-#: includes/settings.php:66
+#: includes/settings.php:73
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr ""
 
-#: includes/settings.php:67
+#: includes/settings.php:74
 msgid "Marketing"
 msgstr ""
 
-#: includes/settings.php:68
+#: includes/settings.php:75
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr ""
 
-#: includes/settings.php:69
+#: includes/settings.php:76
 msgid "Always on"
 msgstr ""
 
-#: includes/settings.php:117
-#: includes/settings.php:147
+#: includes/settings.php:251
+#: includes/settings.php:282
 msgid "Cookie consent"
 msgstr ""
 
-#: includes/settings.php:117
+#: includes/settings.php:251
 msgid "Cookies"
 msgstr ""
 
-#: includes/settings.php:152
-#: includes/settings.php:193
+#: includes/settings.php:287
+#: includes/settings.php:375
 msgid "Google Tag Manager"
 msgstr ""
 
-#: includes/settings.php:155
+#: includes/settings.php:290
 msgid "Container ID, e.g. GTM-ABC1234. Leave empty to load no tag. Consent Mode v2 is set before GTM."
 msgstr ""
 
-#: includes/settings.php:159
+#: includes/settings.php:294
 msgid "Title"
 msgstr ""
 
-#: includes/settings.php:163
+#: includes/settings.php:298
 msgid "Gravity Forms reCAPTCHA"
 msgstr ""
 
-#: includes/settings.php:165
+#: includes/settings.php:300
 msgid "Load GF CAPTCHA from recaptcha.net"
 msgstr ""
 
-#: includes/settings.php:166
+#: includes/settings.php:301
 msgid "Replaces the Gravity Forms reCAPTCHA script host to avoid unnecessary google.com cookies."
 msgstr ""
 
-#: includes/settings.php:170
+#: includes/settings.php:305
 msgid "Message"
 msgstr ""
 
-#: includes/settings.php:172
+#: includes/settings.php:307
 msgid "Empty = the default text. The privacy policy link comes from Settings → Privacy."
 msgstr ""
 
-#: includes/settings.php:175
+#: includes/settings.php:310
 msgid "Categories"
 msgstr ""
 
-#: includes/settings.php:180
-msgid "Show only the categories the site really uses. Consent Mode: preferences = functionality/personalization storage, analytics = analytics_storage, marketing = ad_storage, ad_user_data, ad_personalization."
+#: includes/settings.php:313
+msgid "Shown"
 msgstr ""
 
-#: includes/settings.php:184
+#: includes/settings.php:313
+#: includes/settings.php:325
+#: includes/settings.php:338
+#: includes/settings.php:403
+msgid "Name"
+msgstr ""
+
+#: includes/settings.php:313
+#: includes/settings.php:326
+#: includes/settings.php:338
+#: includes/settings.php:404
+msgid "Description"
+msgstr ""
+
+#: includes/settings.php:331
+msgid "Show only the categories the site really uses. Empty name or description = the default text. Consent Mode: preferences = functionality/personalization storage, analytics = analytics_storage, marketing = ad_storage, ad_user_data, ad_personalization."
+msgstr ""
+
+#: includes/settings.php:335
+msgid "Custom categories"
+msgstr ""
+
+#: includes/settings.php:338
+#: includes/settings.php:402
+msgid "ID"
+msgstr ""
+
+#: includes/settings.php:348
+msgid "Add category"
+msgstr ""
+
+#: includes/settings.php:349
+msgid "Shown in the banner after the built-in categories. The ID (lowercase letters, digits, - and _; empty = made from the name) is used in the cookie, the dataLayer consent object and to release <script type=\"text/plain\" data-consent=\"ID\">. Custom categories do not change Google Consent Mode. Raise the policy version after adding one."
+msgstr ""
+
+#: includes/settings.php:366
 msgid "Policy version"
 msgstr ""
 
-#: includes/settings.php:186
+#: includes/settings.php:368
 msgid "Raise it after adding a new tool or purpose: every visitor is asked again."
 msgstr ""
 
-#: includes/settings.php:189
+#: includes/settings.php:371
 msgid "Remember the choice for (days)"
 msgstr ""
 
-#: includes/settings.php:195
+#: includes/settings.php:377
 msgid "Add Gravity Forms DataLayer events"
 msgstr ""
 
-#: includes/settings.php:196
+#: includes/settings.php:378
 msgid "Pushes gform_submit after a successful Gravity Forms submission. Events are sent only after analytics or marketing consent."
 msgstr ""
 
-#: includes/settings.php:202
+#: includes/settings.php:384
 msgid "Consent log"
 msgstr ""
 
-#: includes/settings.php:203
+#: includes/settings.php:385
 msgid "Pseudonymous record of choices (random ID, choices, policy version, time, hashed network address), kept for 2 years, to demonstrate consent. Re-open the banner with any link to #cookie-settings or an element with data-consent-open."
+msgstr ""
+
+#: includes/settings.php:405
+msgid "Remove"
 msgstr ""

@@ -80,7 +80,7 @@ function enqueue(): void {
 				'cookie'     => COOKIE,
 				'version'    => $settings['version'],
 				'days'       => $settings['days'],
-				'categories' => \array_keys( \array_filter( $settings['categories'] ) ),
+				'categories' => get_categories(),
 				'texts'      => get_texts(),
 				'policy'     => $privacy && 'publish' === \get_post_status( $privacy ) ? (string) \get_permalink( $privacy ) : '',
 				'css'        => \plugins_url( 'assets/consent.css', FILE ) . '?ver=' . VERSION,

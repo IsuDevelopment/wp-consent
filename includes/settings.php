@@ -1,7 +1,8 @@
 <?php
 /**
  * Settings (one option) and the admin page under Settings → Cookies: texts (empty = translated default), which
- * categories exist, policy version (bump to ask everyone again), consent lifetime, plus consent log totals.
+ * categories exist and their names/descriptions, custom categories, policy version (bump to ask everyone again),
+ * consent lifetime, plus consent log totals.
  *
  * @package IsuDev\Consent
  */
@@ -15,6 +16,12 @@ defined( 'ABSPATH' ) || exit;
 const OPTION     = 'isudev_consent';
 const CAPABILITY = 'manage_options';
 const CATEGORIES = [ 'preferences', 'analytics', 'marketing' ];
+const KEYS       = [
+	'preferences' => 'p',
+	'analytics'   => 'a',
+	'marketing'   => 'm',
+];
+const MAX_CUSTOM = 20;
 
 \add_action( 'admin_init', __NAMESPACE__ . '\\register_settings' );
 \add_action( 'admin_menu', __NAMESPACE__ . '\\add_page' );
@@ -23,7 +30,7 @@ const CATEGORIES = [ 'preferences', 'analytics', 'marketing' ];
 /**
  * Stored settings merged with defaults.
  *
- * @return array{version: int, days: int, title: string, message: string, categories: array<string, bool>, gtm_id: string, gravity_datalayer: bool, gf_recaptcha_net: bool}
+ * @return array{version: int, days: int, title: string, message: string, categories: array<string, bool>, category_texts: array<string, array{name: string, desc: string}>, custom_categories: list<array{id: string, name: string, desc: string}>, gtm_id: string, gravity_datalayer: bool, gf_recaptcha_net: bool}
  */
 function get_config(): array {
 	$saved = (array) \get_option( OPTION, [] );
@@ -34,6 +41,8 @@ function get_config(): array {
 		'title'             => (string) ( $saved['title'] ?? '' ),
 		'message'           => (string) ( $saved['message'] ?? '' ),
 		'categories'        => \array_combine( CATEGORIES, \array_map( fn( $c ) => (bool) ( $saved['categories'][ $c ] ?? true ), CATEGORIES ) ),
+		'category_texts'    => sanitize_category_texts( $saved['category_texts'] ?? [] ),
+		'custom_categories' => sanitize_custom_categories( $saved['custom_categories'] ?? [] ),
 		'gtm_id'            => sanitize_gtm_id( $saved['gtm_id'] ?? '' ),
 		'gravity_datalayer' => ! empty( $saved['gravity_datalayer'] ),
 		'gf_recaptcha_net'  => ! empty( $saved['gf_recaptcha_net'] ),
@@ -41,16 +50,14 @@ function get_config(): array {
 }
 
 /**
- * Texts shown in the banner (settings override the translated defaults).
+ * Translated default texts, before any settings override.
  *
  * @return array<string, string>
  */
-function get_texts(): array {
-	$settings = get_config();
-
+function default_texts(): array {
 	return [
-		'title'         => '' !== $settings['title'] ? $settings['title'] : \__( 'We use cookies', 'isudev-consent' ),
-		'message'       => '' !== $settings['message'] ? $settings['message'] : \__( 'We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings.', 'isudev-consent' ),
+		'title'         => \__( 'We use cookies', 'isudev-consent' ),
+		'message'       => \__( 'We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings.', 'isudev-consent' ),
 		'accept'        => \__( 'Accept all', 'isudev-consent' ),
 		'reject'        => \__( 'Reject all', 'isudev-consent' ),
 		'settings'      => \__( 'Settings', 'isudev-consent' ),
@@ -68,6 +75,131 @@ function get_texts(): array {
 		'marketing_d'   => \__( 'Ads and remarketing, e.g. Google Ads or Meta.', 'isudev-consent' ),
 		'always'        => \__( 'Always on', 'isudev-consent' ),
 	];
+}
+
+/**
+ * Texts shown in the banner (settings override the translated defaults).
+ *
+ * @return array<string, string>
+ */
+function get_texts(): array {
+	$settings = get_config();
+	$texts    = default_texts();
+
+	foreach ( [ 'title', 'message' ] as $key ) {
+		if ( '' !== $settings[ $key ] ) {
+			$texts[ $key ] = $settings[ $key ];
+		}
+	}
+
+	foreach ( $settings['category_texts'] as $category => $override ) {
+		if ( '' !== $override['name'] ) {
+			$texts[ $category ] = $override['name'];
+		}
+		if ( '' !== $override['desc'] ) {
+			$texts[ $category . '_d' ] = $override['desc'];
+		}
+	}
+
+	return $texts;
+}
+
+/**
+ * Categories the visitor can switch, in banner order: enabled built-ins, then custom ones. `key` is the short
+ * name stored in the cookie (`c`), `id` is what `data-consent` and the dataLayer use.
+ *
+ * @return list<array{id: string, key: string, name: string, desc: string}>
+ */
+function get_categories(): array {
+	$settings   = get_config();
+	$texts      = get_texts();
+	$categories = [];
+
+	foreach ( CATEGORIES as $category ) {
+		if ( $settings['categories'][ $category ] ) {
+			$categories[] = [
+				'id'   => $category,
+				'key'  => KEYS[ $category ],
+				'name' => $texts[ $category ],
+				'desc' => $texts[ $category . '_d' ],
+			];
+		}
+	}
+
+	foreach ( $settings['custom_categories'] as $category ) {
+		$categories[] = [ 'key' => $category['id'] ] + $category;
+	}
+
+	/**
+	 * Filter the switchable categories (e.g. to translate custom names with a multilingual plugin).
+	 *
+	 * @param list<array{id: string, key: string, name: string, desc: string}> $categories Categories.
+	 */
+	return (array) \apply_filters( 'isudev_consent_categories', $categories );
+}
+
+/**
+ * IDs custom categories cannot take: built-in names and their cookie keys.
+ *
+ * @return array<int, string>
+ */
+function reserved_category_ids(): array {
+	return [ 'necessary', ...CATEGORIES, ...\array_values( KEYS ) ];
+}
+
+/**
+ * Name/description overrides of the built-in categories (empty = translated default).
+ *
+ * @param mixed $value Raw value.
+ * @return array<string, array{name: string, desc: string}>
+ */
+function sanitize_category_texts( $value ): array {
+	$value = (array) $value;
+	$texts = [];
+
+	foreach ( [ 'necessary', ...CATEGORIES ] as $category ) {
+		$texts[ $category ] = [
+			'name' => \sanitize_text_field( (string) ( $value[ $category ]['name'] ?? '' ) ),
+			'desc' => \sanitize_textarea_field( (string) ( $value[ $category ]['desc'] ?? '' ) ),
+		];
+	}
+
+	return $texts;
+}
+
+/**
+ * Custom categories: rows without a name are dropped, the ID defaults to the slugified name, must be unique and
+ * not reserved.
+ *
+ * @param mixed $value Raw value.
+ * @return list<array{id: string, name: string, desc: string}>
+ */
+function sanitize_custom_categories( $value ): array {
+	$categories = [];
+	$reserved   = reserved_category_ids();
+
+	foreach ( (array) $value as $row ) {
+		$row  = (array) $row;
+		$name = \sanitize_text_field( (string) ( $row['name'] ?? '' ) );
+		$id   = (string) ( $row['id'] ?? '' );
+		$id   = \substr( \sanitize_key( \sanitize_title( '' !== \trim( $id ) ? $id : $name ) ), 0, 32 );
+
+		if ( '' === $name || '' === $id || \in_array( $id, $reserved, true ) || isset( $categories[ $id ] ) ) {
+			continue;
+		}
+
+		$categories[ $id ] = [
+			'id'   => $id,
+			'name' => $name,
+			'desc' => \sanitize_textarea_field( (string) ( $row['desc'] ?? '' ) ),
+		];
+
+		if ( \count( $categories ) >= MAX_CUSTOM ) {
+			break;
+		}
+	}
+
+	return \array_values( $categories );
 }
 
 /**
@@ -102,6 +234,8 @@ function sanitize( $value ): array {
 		'title'             => \sanitize_text_field( (string) ( $value['title'] ?? '' ) ),
 		'message'           => \sanitize_textarea_field( (string) ( $value['message'] ?? '' ) ),
 		'categories'        => \array_combine( CATEGORIES, \array_map( fn( $c ) => ! empty( $value['categories'][ $c ] ), CATEGORIES ) ),
+		'category_texts'    => sanitize_category_texts( $value['category_texts'] ?? [] ),
+		'custom_categories' => sanitize_custom_categories( $value['custom_categories'] ?? [] ),
 		'gtm_id'            => sanitize_gtm_id( $value['gtm_id'] ?? '' ),
 		'gravity_datalayer' => ! empty( $value['gravity_datalayer'] ),
 		'gf_recaptcha_net'  => ! empty( $value['gf_recaptcha_net'] ),
@@ -141,6 +275,7 @@ function render_page(): void {
 
 	$settings = get_config();
 	$texts    = get_texts();
+	$defaults = default_texts();
 	$name     = static fn( string $key ): string => \esc_attr( OPTION . '[' . $key . ']' );
 	?>
 	<div class="wrap">
@@ -174,10 +309,57 @@ function render_page(): void {
 				<tr>
 					<th scope="row"><?php \esc_html_e( 'Categories', 'isudev-consent' ); ?></th>
 					<td>
-						<?php foreach ( CATEGORIES as $category ) : ?>
-							<label style="display:block;margin-bottom:6px"><input type="checkbox" name="<?php echo $name( 'categories' ) . '[' . \esc_attr( $category ) . ']'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped. ?>" value="1"<?php \checked( $settings['categories'][ $category ] ); ?>> <?php echo \esc_html( $texts[ $category ] . ' – ' . $texts[ $category . '_d' ] ); ?></label>
-						<?php endforeach; ?>
-						<p class="description"><?php \esc_html_e( 'Show only the categories the site really uses. Consent Mode: preferences = functionality/personalization storage, analytics = analytics_storage, marketing = ad_storage, ad_user_data, ad_personalization.', 'isudev-consent' ); ?></p>
+						<table class="widefat striped" role="presentation" style="max-width:960px">
+							<thead><tr><th style="width:110px"><?php \esc_html_e( 'Shown', 'isudev-consent' ); ?></th><th style="width:30%"><?php \esc_html_e( 'Name', 'isudev-consent' ); ?></th><th><?php \esc_html_e( 'Description', 'isudev-consent' ); ?></th></tr></thead>
+							<tbody>
+								<?php foreach ( [ 'necessary', ...CATEGORIES ] as $category ) : ?>
+									<tr>
+										<td>
+											<?php if ( 'necessary' === $category ) : ?>
+												<?php echo \esc_html( $defaults['always'] ); ?>
+											<?php else : ?>
+												<input type="checkbox" name="<?php echo $name( 'categories' ) . '[' . \esc_attr( $category ) . ']'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped. ?>" value="1" aria-label="<?php echo \esc_attr( $defaults[ $category ] ); ?>"<?php \checked( $settings['categories'][ $category ] ); ?>>
+											<?php endif; ?>
+											<br><code><?php echo \esc_html( $category ); ?></code>
+										</td>
+										<td><input type="text" class="widefat" name="<?php echo $name( 'category_texts' ) . '[' . \esc_attr( $category ) . '][name]'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped. ?>" value="<?php echo \esc_attr( $settings['category_texts'][ $category ]['name'] ); ?>" placeholder="<?php echo \esc_attr( $defaults[ $category ] ); ?>" aria-label="<?php \esc_attr_e( 'Name', 'isudev-consent' ); ?>"></td>
+										<td><textarea class="widefat" rows="2" name="<?php echo $name( 'category_texts' ) . '[' . \esc_attr( $category ) . '][desc]'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped. ?>" placeholder="<?php echo \esc_attr( $defaults[ $category . '_d' ] ); ?>" aria-label="<?php \esc_attr_e( 'Description', 'isudev-consent' ); ?>"><?php echo \esc_textarea( $settings['category_texts'][ $category ]['desc'] ); ?></textarea></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+						<p class="description"><?php \esc_html_e( 'Show only the categories the site really uses. Empty name or description = the default text. Consent Mode: preferences = functionality/personalization storage, analytics = analytics_storage, marketing = ad_storage, ad_user_data, ad_personalization.', 'isudev-consent' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php \esc_html_e( 'Custom categories', 'isudev-consent' ); ?></th>
+					<td>
+						<table class="widefat striped" role="presentation" style="max-width:960px">
+							<thead><tr><th style="width:160px"><?php \esc_html_e( 'ID', 'isudev-consent' ); ?></th><th style="width:25%"><?php \esc_html_e( 'Name', 'isudev-consent' ); ?></th><th><?php \esc_html_e( 'Description', 'isudev-consent' ); ?></th><th style="width:90px"></th></tr></thead>
+							<tbody id="ic-custom-rows">
+								<?php
+								foreach ( $settings['custom_categories'] as $index => $category ) {
+									render_custom_category_row( (string) $index, $category );
+								}
+								?>
+							</tbody>
+						</table>
+						<template id="ic-custom-template"><?php render_custom_category_row( '__i__', [] ); ?></template>
+						<p><button type="button" class="button" id="ic-custom-add"><?php \esc_html_e( 'Add category', 'isudev-consent' ); ?></button></p>
+						<p class="description"><?php \esc_html_e( 'Shown in the banner after the built-in categories. The ID (lowercase letters, digits, - and _; empty = made from the name) is used in the cookie, the dataLayer consent object and to release <script type="text/plain" data-consent="ID">. Custom categories do not change Google Consent Mode. Raise the policy version after adding one.', 'isudev-consent' ); ?></p>
+						<script>
+						( () => {
+							const rows = document.getElementById( 'ic-custom-rows' );
+							const template = document.getElementById( 'ic-custom-template' );
+							let next = rows.children.length;
+
+							document.getElementById( 'ic-custom-add' ).addEventListener( 'click', () => {
+								rows.insertAdjacentHTML( 'beforeend', template.innerHTML.replaceAll( '__i__', String( next++ ) ) );
+								rows.lastElementChild.querySelector( 'input' ).focus();
+							} );
+							rows.addEventListener( 'click', ( e ) => e.target.closest( '.ic-custom-remove' )?.closest( 'tr' ).remove() );
+						} )();
+						</script>
 					</td>
 				</tr>
 				<tr>
@@ -203,5 +385,24 @@ function render_page(): void {
 		<p><?php \esc_html_e( 'Pseudonymous record of choices (random ID, choices, policy version, time, hashed network address), kept for 2 years, to demonstrate consent. Re-open the banner with any link to #cookie-settings or an element with data-consent-open.', 'isudev-consent' ); ?></p>
 		<?php render_log_summary(); ?>
 	</div>
+	<?php
+}
+
+/**
+ * One editable custom category row (also used, with index `__i__`, as the "Add category" template).
+ *
+ * @param string                                           $index    Row index in the posted array.
+ * @param array{id?: string, name?: string, desc?: string} $category Saved category.
+ * @return void
+ */
+function render_custom_category_row( string $index, array $category ): void {
+	$field = static fn( string $key ): string => \esc_attr( OPTION . '[custom_categories][' . $index . '][' . $key . ']' );
+	?>
+	<tr>
+		<td><input type="text" class="widefat code" name="<?php echo $field( 'id' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $field. ?>" value="<?php echo \esc_attr( $category['id'] ?? '' ); ?>" pattern="[a-z0-9_\-]{1,32}" maxlength="32" aria-label="<?php \esc_attr_e( 'ID', 'isudev-consent' ); ?>"></td>
+		<td><input type="text" class="widefat" name="<?php echo $field( 'name' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $field. ?>" value="<?php echo \esc_attr( $category['name'] ?? '' ); ?>" aria-label="<?php \esc_attr_e( 'Name', 'isudev-consent' ); ?>"></td>
+		<td><textarea class="widefat" rows="2" name="<?php echo $field( 'desc' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in $field. ?>" aria-label="<?php \esc_attr_e( 'Description', 'isudev-consent' ); ?>"><?php echo \esc_textarea( $category['desc'] ?? '' ); ?></textarea></td>
+		<td><button type="button" class="button-link button-link-delete ic-custom-remove"><?php \esc_html_e( 'Remove', 'isudev-consent' ); ?></button></td>
+	</tr>
 	<?php
 }

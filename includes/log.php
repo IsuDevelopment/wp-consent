@@ -14,7 +14,7 @@ namespace IsuDev\Consent;
 
 defined( 'ABSPATH' ) || exit;
 
-const DB_VERSION        = '1';
+const DB_VERSION        = '2';
 const DB_VERSION_OPTION = 'isudev_consent_db';
 const RATE_LIMIT        = 20;
 
@@ -57,7 +57,7 @@ function install_log_table(): void {
 		'CREATE TABLE ' . log_table() . " (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 		consent_id char(36) NOT NULL,
-		choices varchar(64) NOT NULL,
+		choices text NOT NULL,
 		action varchar(20) NOT NULL,
 		version smallint(5) unsigned NOT NULL,
 		ip_hash char(64) NOT NULL,
@@ -141,7 +141,16 @@ function store( \WP_REST_Request $request ) {
 	\set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
 	$choices = (array) $request->get_param( 'c' );
-	$flags   = \implode( ',', \array_map( fn( $c ) => $c . '=' . ( empty( $choices[ \substr( $c, 0, 1 ) ] ) ? 0 : 1 ), CATEGORIES ) );
+	$flags   = \array_map( fn( $c ) => $c . '=' . ( empty( $choices[ KEYS[ $c ] ] ) ? 0 : 1 ), CATEGORIES );
+
+	// Custom categories: stored under their own ID.
+	foreach ( get_categories() as $category ) {
+		if ( ! isset( KEYS[ $category['id'] ] ) ) {
+			$flags[] = $category['id'] . '=' . ( empty( $choices[ $category['key'] ] ) ? 0 : 1 );
+		}
+	}
+
+	$flags = \implode( ',', $flags );
 
 	$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
 		log_table(),

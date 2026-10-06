@@ -1,6 +1,9 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/isudev-consent\n"
+"POT-Creation-Date: 2026-10-06T21:20:34+00:00\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -11,143 +14,305 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: isudev-consent\n"
 
+#. Plugin Name of the plugin
+#: isudev-consent.php
 msgid "IsuDev Consent"
 msgstr "IsuDev Consent"
 
+#. Plugin URI of the plugin
+#: isudev-consent.php
 msgid "https://github.com/IsuDevelopment/wp-consent"
 msgstr "https://github.com/IsuDevelopment/wp-consent"
 
-msgid "Lightweight cookie consent banner: Google Consent Mode v2, equal Accept/Reject, categories, consent log. No external scripts; CSS loads only when the banner shows."
-msgstr "Lekki baner zgód na cookies: Google Consent Mode v2, równorzędne Akceptuj/Odrzuć, kategorie i dziennik zgód. Bez zewnętrznych skryptów; CSS ładuje się tylko, gdy baner jest widoczny."
+#. Description of the plugin
+#: isudev-consent.php
+msgid ""
+"Lightweight cookie consent banner: Google Consent Mode v2, equal "
+"Accept/Reject, categories, consent log. No external scripts; CSS loads only "
+"when the banner shows."
+msgstr ""
+"Lekki baner zgód na cookies: Google Consent Mode v2, równorzędne "
+"Akceptuj/Odrzuć, kategorie i dziennik zgód. Bez zewnętrznych skryptów; CSS "
+"ładuje się tylko, gdy baner jest widoczny."
 
+#. Author of the plugin
+#: isudev-consent.php
 msgid "IsuDev"
 msgstr "IsuDev"
 
+#. Author URI of the plugin
+#: isudev-consent.php
 msgid "https://isudev.pl"
 msgstr "https://isudev.pl"
 
+#: includes/log.php:187
 msgid "No choices recorded in the last 30 days."
 msgstr "Brak zapisanych wyborów w ostatnich 30 dniach."
 
+#: includes/log.php:192
 msgid "Accepted all"
 msgstr "Akceptacja wszystkich"
 
+#: includes/log.php:193
 msgid "Rejected all"
 msgstr "Odrzucenie wszystkich"
 
+#: includes/log.php:194
 msgid "Custom choice"
 msgstr "Wybór własny"
 
+#: includes/log.php:197
 msgid "Last 30 days"
 msgstr "Ostatnie 30 dni"
 
+#: includes/settings.php:59
 msgid "We use cookies"
 msgstr "Używamy plików cookies"
 
-msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
-msgstr "Używamy niezbędnych plików cookies, aby strona działała. Za Twoją zgodą korzystamy też z cookies analitycznych i marketingowych, żeby wiedzieć, jak korzystasz ze strony, i pokazywać dopasowane reklamy. Swój wybór możesz w każdej chwili zmienić w ustawieniach cookies."
+#: includes/settings.php:60
+msgid ""
+"We use necessary cookies to run the site. With your consent we also use "
+"analytics and marketing cookies to see how the site is used and to show "
+"relevant ads. You can change your choice at any time in cookie settings."
+msgstr ""
+"Używamy niezbędnych plików cookies, aby strona działała. Za Twoją zgodą "
+"korzystamy też z cookies analitycznych i marketingowych, żeby wiedzieć, jak "
+"korzystasz ze strony, i pokazywać dopasowane reklamy. Swój wybór możesz w "
+"każdej chwili zmienić w ustawieniach cookies."
 
+#: includes/settings.php:61
 msgid "Accept all"
 msgstr "Akceptuję wszystkie"
 
+#: includes/settings.php:62
 msgid "Reject all"
 msgstr "Odrzucam wszystkie"
 
+#: includes/settings.php:63 includes/settings.php:261
 msgid "Settings"
 msgstr "Ustawienia"
 
+#: includes/settings.php:64
 msgid "Save choices"
 msgstr "Zapisz wybrane"
 
+#: includes/settings.php:65
 msgid "Allow all"
 msgstr "Zezwól na wszystkie"
 
-msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
-msgstr "Szanujemy Twoją prywatność. Wybierz, na które pliki cookies się zgadzasz – w każdej chwili możesz to zmienić."
+#: includes/settings.php:66
+msgid ""
+"We respect your privacy. Choose which cookies we may use; you can change it "
+"at any time."
+msgstr ""
+"Szanujemy Twoją prywatność. Wybierz, na które pliki cookies się zgadzasz – w"
+" każdej chwili możesz to zmienić."
 
+#: includes/settings.php:67
 msgid "Privacy policy"
 msgstr "Polityka prywatności"
 
+#: includes/settings.php:68
 msgid "Necessary"
 msgstr "Niezbędne"
 
-msgid "Required for the site to work: cart, login, security, this choice. Always on."
-msgstr "Potrzebne do działania strony: koszyk, logowanie, bezpieczeństwo i zapamiętanie tego wyboru. Zawsze włączone."
+#: includes/settings.php:69
+msgid ""
+"Required for the site to work: cart, login, security, this choice. Always "
+"on."
+msgstr ""
+"Potrzebne do działania strony: koszyk, logowanie, bezpieczeństwo i "
+"zapamiętanie tego wyboru. Zawsze włączone."
 
+#: includes/settings.php:70
 msgid "Preferences"
 msgstr "Preferencje"
 
+#: includes/settings.php:71
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Zapamiętują Twoje ustawienia, np. ostatnio oglądane produkty."
 
+#: includes/settings.php:72
 msgid "Analytics"
 msgstr "Analityczne"
 
+#: includes/settings.php:73
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Statystyki, które pomagają nam ulepszać stronę, np. Google Analytics."
 
+#: includes/settings.php:74
 msgid "Marketing"
 msgstr "Marketingowe"
 
+#: includes/settings.php:75
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Reklamy i remarketing, np. Google Ads lub Meta."
 
+#: includes/settings.php:76
 msgid "Always on"
 msgstr "Zawsze włączone"
 
+#: includes/settings.php:251 includes/settings.php:282
 msgid "Cookie consent"
 msgstr "Zgody na cookies"
 
+#: includes/settings.php:251
 msgid "Cookies"
 msgstr "Cookies"
 
+#: includes/settings.php:287 includes/settings.php:375
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
-msgid "Container ID, e.g. GTM-ABC1234. Leave empty to load no tag. Consent Mode v2 is set before GTM."
-msgstr "Identyfikator kontenera, np. GTM-ABC1234. Pozostaw puste pole, aby nie ładować tagu. Consent Mode v2 jest ustawiany przed GTM."
+#: includes/settings.php:290
+msgid ""
+"Container ID, e.g. GTM-ABC1234. Leave empty to load no tag. Consent Mode v2 "
+"is set before GTM."
+msgstr ""
+"Identyfikator kontenera, np. GTM-ABC1234. Pozostaw puste pole, aby nie "
+"ładować tagu. Consent Mode v2 jest ustawiany przed GTM."
 
+#: includes/settings.php:294
 msgid "Title"
 msgstr "Tytuł"
 
-msgid "Message"
-msgstr "Treść"
-
-msgid "Empty = the default text. The privacy policy link comes from Settings → Privacy."
-msgstr "Puste pole = tekst domyślny. Link do polityki prywatności pochodzi z Ustawienia → Prywatność."
-
-msgid "Categories"
-msgstr "Kategorie"
-
-msgid "Show only the categories the site really uses. Consent Mode: preferences = functionality/personalization storage, analytics = analytics_storage, marketing = ad_storage, ad_user_data, ad_personalization."
-msgstr "Pokazuj tylko kategorie, których strona faktycznie używa. Consent Mode: preferencje = functionality/personalization storage, analityczne = analytics_storage, marketingowe = ad_storage, ad_user_data, ad_personalization."
-
-msgid "Policy version"
-msgstr "Wersja zasad"
-
-msgid "Raise it after adding a new tool or purpose: every visitor is asked again."
-msgstr "Podnieś po dodaniu nowego narzędzia lub celu – każdy odwiedzający zostanie zapytany ponownie."
-
-msgid "Remember the choice for (days)"
-msgstr "Pamiętaj wybór przez (dni)"
-
+#: includes/settings.php:298
 msgid "Gravity Forms reCAPTCHA"
 msgstr "Gravity Forms reCAPTCHA"
 
+#: includes/settings.php:300
 msgid "Load GF CAPTCHA from recaptcha.net"
 msgstr "Ładuj CAPTCHA Gravity Forms z recaptcha.net"
 
-msgid "Replaces the Gravity Forms reCAPTCHA script host to avoid unnecessary google.com cookies."
-msgstr "Zastępuje host skryptu reCAPTCHA Gravity Forms, aby uniknąć niepotrzebnych plików cookies google.com."
+#: includes/settings.php:301
+msgid ""
+"Replaces the Gravity Forms reCAPTCHA script host to avoid unnecessary "
+"google.com cookies."
+msgstr ""
+"Zastępuje host skryptu reCAPTCHA Gravity Forms, aby uniknąć niepotrzebnych "
+"plików cookies google.com."
 
+#: includes/settings.php:305
+msgid "Message"
+msgstr "Treść"
+
+#: includes/settings.php:307
+msgid ""
+"Empty = the default text. The privacy policy link comes from Settings → "
+"Privacy."
+msgstr ""
+"Puste pole = tekst domyślny. Link do polityki prywatności pochodzi z "
+"Ustawienia → Prywatność."
+
+#: includes/settings.php:310
+msgid "Categories"
+msgstr "Kategorie"
+
+#: includes/settings.php:313
+msgid "Shown"
+msgstr "Widoczna"
+
+#: includes/settings.php:313 includes/settings.php:325
+#: includes/settings.php:338 includes/settings.php:403
+msgid "Name"
+msgstr "Nazwa"
+
+#: includes/settings.php:313 includes/settings.php:326
+#: includes/settings.php:338 includes/settings.php:404
+msgid "Description"
+msgstr "Opis"
+
+#: includes/settings.php:331
+msgid ""
+"Show only the categories the site really uses. Empty name or description = "
+"the default text. Consent Mode: preferences = functionality/personalization "
+"storage, analytics = analytics_storage, marketing = ad_storage, "
+"ad_user_data, ad_personalization."
+msgstr ""
+"Pokazuj tylko kategorie, których strona faktycznie używa. Pusta nazwa lub "
+"opis = tekst domyślny. Consent Mode: preferencje = "
+"functionality/personalization storage, analityczne = analytics_storage, "
+"marketingowe = ad_storage, ad_user_data, ad_personalization."
+
+#: includes/settings.php:335
+msgid "Custom categories"
+msgstr "Własne kategorie"
+
+#: includes/settings.php:338 includes/settings.php:402
+msgid "ID"
+msgstr "ID"
+
+#: includes/settings.php:348
+msgid "Add category"
+msgstr "Dodaj kategorię"
+
+#: includes/settings.php:349
+msgid ""
+"Shown in the banner after the built-in categories. The ID (lowercase "
+"letters, digits, - and _; empty = made from the name) is used in the cookie,"
+" the dataLayer consent object and to release <script type=\"text/plain\" "
+"data-consent=\"ID\">. Custom categories do not change Google Consent Mode. "
+"Raise the policy version after adding one."
+msgstr ""
+"Wyświetlane w banerze po kategoriach wbudowanych. ID (małe litery, cyfry, - "
+"i _; puste = utworzone z nazwy) jest używane w ciasteczku, w obiekcie "
+"consent w dataLayer oraz do uruchamiania <script type=\"text/plain\" data-"
+"consent=\"ID\">. Własne kategorie nie zmieniają Google Consent Mode. Po "
+"dodaniu kategorii podnieś wersję polityki."
+
+#: includes/settings.php:366
+msgid "Policy version"
+msgstr "Wersja zasad"
+
+#: includes/settings.php:368
+msgid ""
+"Raise it after adding a new tool or purpose: every visitor is asked again."
+msgstr ""
+"Podnieś po dodaniu nowego narzędzia lub celu – każdy odwiedzający zostanie "
+"zapytany ponownie."
+
+#: includes/settings.php:371
+msgid "Remember the choice for (days)"
+msgstr "Pamiętaj wybór przez (dni)"
+
+#: includes/settings.php:377
 msgid "Add Gravity Forms DataLayer events"
 msgstr "Dodaj zdarzenia DataLayer z Gravity Forms"
 
-msgid "Pushes gform_submit after a successful Gravity Forms submission. Events are sent only after analytics or marketing consent."
-msgstr "Wysyła gform_submit po pomyślnym wysłaniu formularza Gravity Forms. Zdarzenia są wysyłane tylko po zgodzie analitycznej lub marketingowej."
+#: includes/settings.php:378
+msgid ""
+"Pushes gform_submit after a successful Gravity Forms submission. Events are "
+"sent only after analytics or marketing consent."
+msgstr ""
+"Wysyła gform_submit po pomyślnym wysłaniu formularza Gravity Forms. "
+"Zdarzenia są wysyłane tylko po zgodzie analitycznej lub marketingowej."
 
+#: includes/settings.php:384
 msgid "Consent log"
 msgstr "Dziennik zgód"
 
-msgid "Pseudonymous record of choices (random ID, choices, policy version, time, hashed network address), kept for 2 years, to demonstrate consent. Re-open the banner with any link to #cookie-settings or an element with data-consent-open."
-msgstr "Pseudonimowy zapis wyborów (losowy identyfikator, wybory, wersja zasad, czas, zahashowany adres sieci) przechowywany przez 2 lata, aby móc wykazać zgodę. Baner otworzysz ponownie linkiem do #cookie-settings lub elementem z atrybutem data-consent-open."
+#: includes/settings.php:385
+msgid ""
+"Pseudonymous record of choices (random ID, choices, policy version, time, "
+"hashed network address), kept for 2 years, to demonstrate consent. Re-open "
+"the banner with any link to #cookie-settings or an element with data-"
+"consent-open."
+msgstr ""
+"Pseudonimowy zapis wyborów (losowy identyfikator, wybory, wersja zasad, "
+"czas, zahashowany adres sieci) przechowywany przez 2 lata, aby móc wykazać "
+"zgodę. Baner otworzysz ponownie linkiem do #cookie-settings lub elementem z "
+"atrybutem data-consent-open."
+
+#: includes/settings.php:405
+msgid "Remove"
+msgstr "Usuń"
+
+#~ msgid ""
+#~ "Show only the categories the site really uses. Consent Mode: preferences = "
+#~ "functionality/personalization storage, analytics = analytics_storage, "
+#~ "marketing = ad_storage, ad_user_data, ad_personalization."
+#~ msgstr ""
+#~ "Pokazuj tylko kategorie, których strona faktycznie używa. Consent Mode: "
+#~ "preferencje = functionality/personalization storage, analityczne = "
+#~ "analytics_storage, marketingowe = ad_storage, ad_user_data, "
+#~ "ad_personalization."

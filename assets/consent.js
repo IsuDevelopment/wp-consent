@@ -1,8 +1,9 @@
 /**
  * IsuDev Consent banner. No dependencies. Shows the banner when there is no valid choice, stores it in a
  * first-party cookie, updates Google Consent Mode, pushes `consent_update` to the dataLayer, runs
- * `<script type="text/plain" data-consent="analytics|marketing|preferences">` once allowed and logs the choice.
- * Re-open: any `a[href="#cookie-settings"]` or `[data-consent-open]`.
+ * `<script type="text/plain" data-consent="analytics|marketing|preferences|<custom id>">` once allowed, logs the
+ * choice and fires `isudev-consent:ready` (stored choice) / `isudev-consent:change` (new choice) on `window`.
+ * Re-open: any `a[href="#cookie-settings"]` or `[data-consent-open]`, or `window.isudevConsentApi.open()`.
  */
 (() => {
 	const cfg = window.isudevConsentConfig;
@@ -11,7 +12,10 @@
 		return;
 	}
 
+	// Category ID → key in the cookie's `c` (built-ins are short, custom ones use their ID).
 	const KEYS = { preferences: 'p', analytics: 'a', marketing: 'm' };
+
+	cfg.categories.forEach((cat) => (KEYS[cat.id] = cat.key));
 	const t = cfg.texts;
 	let root = null;
 	let lastFocus = null;
@@ -39,8 +43,19 @@
 		return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${'89ab'[Math.floor(Math.random() * 4)]}${hex.slice(17, 20)}-${hex.slice(20)}`;
 	};
 
+	// { preferences, analytics, marketing, …custom IDs } as booleans.
+	const toConsent = (c) => {
+		const consent = { preferences: !!c.p, analytics: !!c.a, marketing: !!c.m };
+
+		cfg.categories.forEach((cat) => (consent[cat.id] = !!c[cat.key]));
+
+		return consent;
+	};
+
 	// fromHead: the head script already sent the update, only announce it and release snippets.
-	const apply = (c, fromHead = false) => {
+	const apply = (c, fromHead = false, action = null) => {
+		const consent = toConsent(c);
+
 		const g = (on) => (on ? 'granted' : 'denied');
 
 		window.dataLayer = window.dataLayer || [];
@@ -61,7 +76,7 @@
 		}
 		window.dataLayer.push({
 			event: fromHead ? 'consent_ready' : 'consent_update',
-			consent: { preferences: !!c.p, analytics: !!c.a, marketing: !!c.m },
+			consent,
 		});
 
 		// Deferred third-party snippets marked with their category.
@@ -74,6 +89,12 @@
 				el.replaceWith(s);
 			}
 		});
+
+		window.dispatchEvent(
+			new CustomEvent(fromHead ? 'isudev-consent:ready' : 'isudev-consent:change', {
+				detail: { consent, action, state: window.isudevConsent },
+			})
+		);
 	};
 
 	const save = (c, action) => {
@@ -89,7 +110,7 @@
 			';SameSite=Lax' +
 			(window.location.protocol === 'https:' ? ';Secure' : '');
 		window.isudevConsent = state;
-		apply(c);
+		apply(c, false, action);
 
 		const body = JSON.stringify({ id: state.id, v: cfg.version, c, action });
 
@@ -108,7 +129,7 @@
 	const all = (on) => {
 		const c = {};
 
-		cfg.categories.forEach((cat) => (c[KEYS[cat]] = on ? 1 : 0));
+		cfg.categories.forEach((cat) => (c[cat.key] = on ? 1 : 0));
 
 		return c;
 	};
@@ -141,11 +162,11 @@
 	const build = (openSettings) => {
 		const current = read()?.c || {};
 		const option = (cat, locked) => {
-			const id = 'ic-' + cat;
+			const id = 'ic-' + cat.id;
 			const head = el('div', { class: 'ic-option-head' }, [
 				locked
-					? el('span', { class: 'ic-option-title', text: t[cat] })
-					: el('label', { for: id, class: 'ic-option-title', text: t[cat] }),
+					? el('span', { class: 'ic-option-title', text: cat.name })
+					: el('label', { for: id, class: 'ic-option-title', text: cat.name }),
 			]);
 
 			if (locked) {
@@ -155,20 +176,23 @@
 					type: 'checkbox',
 					role: 'switch',
 					id,
-					'data-cat': cat,
+					'data-cat': cat.id,
 					class: 'ic-switch',
 				});
 
-				input.checked = !!current[KEYS[cat]];
+				input.checked = !!current[cat.key];
 				head.append(input);
 			}
 
-			return el('div', { class: 'ic-option' }, [head, el('p', { class: 'ic-option-text', text: t[cat + '_d'] })]);
+			return el('div', { class: 'ic-option' }, [
+				head,
+				cat.desc ? el('p', { class: 'ic-option-text', text: cat.desc }) : null,
+			]);
 		};
 
 		const settings = el('div', { class: 'ic-settings', id: 'ic-settings' }, [
 			el('p', { class: 'ic-intro', text: t.intro }),
-			option('necessary', true),
+			option({ id: 'necessary', name: t.necessary, desc: t.necessary_d }, true),
 			...cfg.categories.map((cat) => option(cat, false)),
 		]);
 		const button = (text, primary) =>
@@ -260,6 +284,17 @@
 			show(true, true);
 		}
 	});
+
+	// Public API for themes/plugins: current choice, a single category check and re-opening the settings.
+	window.isudevConsentApi = {
+		get: () => {
+			const s = read();
+
+			return s ? toConsent(s.c || {}) : null;
+		},
+		has: (category) => !!read()?.c?.[KEYS[category]],
+		open: () => show(true, true),
+	};
 
 	const stored = read();
 

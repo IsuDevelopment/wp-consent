@@ -4,7 +4,7 @@ Tags: cookies, consent, privacy, google consent mode, gdpr
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,26 @@ IsuDev Consent has no external scripts and is designed to remain compatible with
 
 Settings are available under **Settings → Cookies**. The banner supports preferences, analytics and marketing categories, a configurable policy version, consent lifetime, a privacy-policy link and an optional validated Google Tag Manager container ID. GTM loads after the Consent Mode defaults; its no-JavaScript iframe is intentionally omitted because it cannot receive those defaults.
 
-Third-party snippets can be delayed with `script type="text/plain"` and `data-consent="analytics"`, `marketing` or `preferences`. The plugin emits `consent_update` and `consent_ready` data layer events for GTM integrations.
+The name and description of every built-in category (including Necessary) can be overridden; an empty field keeps the translated default. Custom categories (ID, name, description) can be added below the built-in ones. They are stored in the consent cookie and log under their ID, appear in the data layer `consent` object and release `data-consent="<ID>"` snippets, but do not change Google Consent Mode. Raise the policy version after adding one so every visitor is asked again. The `isudev_consent_categories` filter receives the final list (e.g. to translate custom names with a multilingual plugin).
+
+Third-party snippets can be delayed with `script type="text/plain"` and `data-consent="analytics"`, `marketing`, `preferences` or a custom category ID. The plugin emits `consent_update` and `consent_ready` data layer events for GTM integrations.
+
+= JavaScript events and API =
+
+The banner script fires two events on `window`. `event.detail` contains `consent` (an object of booleans: `preferences`, `analytics`, `marketing` and every custom category ID), `action` (`accept_all`, `reject_all` or `custom`; `null` for `ready`) and `state` (the raw cookie value).
+
+* `isudev-consent:ready` – a returning visitor's stored choice was applied on page load.
+* `isudev-consent:change` – the visitor made or changed a choice in the banner.
+
+`window.isudevConsentApi` offers:
+
+* `get()` – the current consent object as above, or `null` when no valid choice exists yet.
+* `has( 'analytics' )` – whether a category (built-in or custom ID) is allowed.
+* `open()` – open the banner on the settings layer.
+
+The raw cookie state is also available as `window.isudevConsent` (`{ v, t, id, c }`). The banner script is deferred, so listen early, then check `get()` in case the event already fired:
+
+`window.addEventListener( 'isudev-consent:change', ( e ) => { if ( e.detail.consent.analytics ) { /* load */ } } );`
 
 When enabled in **Settings → Cookies**, the Gravity Forms DataLayer bridge emits a `gform_submit` event after successful submissions, including AJAX forms. It includes `form_id`, `form_name`, `form_type`, `form_status`, `page_location`, `page_path` and `page_title`. The optional reCAPTCHA setting changes the Gravity Forms script host to `recaptcha.net`.
 
@@ -29,6 +48,12 @@ Download `isudev-consent.zip` from the GitHub releases page and install it as a 
 `composer require isudev/consent`
 
 == Changelog ==
+
+= 1.4.0 =
+* Added name and description overrides for each built-in cookie category.
+* Added custom cookie categories with their own `data-consent` ID, cookie, data layer and log entries.
+* Added `isudev-consent:ready` / `isudev-consent:change` window events and the `window.isudevConsentApi` helper (`get`, `has`, `open`).
+* Added the `isudev_consent_categories` filter.
 
 = 1.3.0 =
 * Added an optional, validated Google Tag Manager container loader that runs after Consent Mode defaults.
