@@ -4,7 +4,7 @@ Tags: cookies, consent, privacy, google consent mode, gdpr
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,6 +48,10 @@ Download `isudev-consent.zip` from the GitHub releases page and install it as a 
 `composer require isudev/consent`
 
 == Changelog ==
+
+= 1.4.1 =
+* Fixed the settings switch knob, which never rendered: pseudo-elements inside `:where()` made browsers drop those rules.
+* Added `--ic-switch-bg`, `--ic-switch-knob`, `--ic-switch-checked-bg` and `--ic-switch-checked-knob` design tokens.
 
 = 1.4.0 =
 * Added name and description overrides for each built-in cookie category.

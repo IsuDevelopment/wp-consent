@@ -32,6 +32,7 @@ analytics, marketing), a pseudonymous consent log, no external scripts. Returnin
 - Styling: the plugin selectors have zero specificity. Override tokens with a selector such as
   `:root :where(.ic-banner)`. Secondary buttons use `--ic-btn-secondary-bg`, `--ic-btn-secondary-color`,
   `--ic-btn-secondary-border` and matching `--ic-btn-secondary-hover-*` tokens. Primary buttons use the matching
-  `--ic-btn-primary-*` tokens.
+  `--ic-btn-primary-*` tokens. Settings switches use `--ic-switch-bg` and `--ic-switch-knob` (off) and
+  `--ic-switch-checked-bg` / `--ic-switch-checked-knob` (on, default to the primary button colours).
 
 Details and the rationale: `.agents/code-map/isudev-consent.md` in the repository.
