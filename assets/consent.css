@@ -1,6 +1,8 @@
 /* IsuDev Consent banner. Loaded only while the banner is shown. Full-width dark bar; colours/fonts: override the
    --ic-* properties (defaults follow theme.json presets when present). Buttons share one size; the filled one is
-   the suggested choice, the outlined ones stay as easy to hit (EDPB). */
+   the suggested choice, the outlined ones stay as easy to hit (EDPB).
+   Settings switches: --ic-switch-bg / --ic-switch-knob (off), --ic-switch-checked-bg / --ic-switch-checked-knob (on;
+   default to the primary button colours). Light themes should set at least --ic-switch-bg. */
 :where(.ic-banner) {
 	--ic-bg: var(--wp--preset--color--primary-900, #04162B);
 	--ic-text: var(--wp--preset--color--white, #FFFFFF);
@@ -21,6 +23,10 @@
 	--ic-btn-primary-hover-bg: var(--ic-text);
 	--ic-btn-primary-hover-color: var(--ic-bg);
 	--ic-btn-primary-hover-border: var(--ic-text);
+	--ic-switch-bg: rgb(255 255 255 / 25%);
+	--ic-switch-knob: #FFFFFF;
+	--ic-switch-checked-bg: var(--ic-primary-bg);
+	--ic-switch-checked-knob: var(--ic-primary-text);
 	--ic-radius: 2px;
 	--ic-font: var(--wp--preset--font-family--body, system-ui, sans-serif);
 
@@ -43,8 +49,8 @@
 }
 
 :where(.ic-banner *),
-:where(.ic-banner *::before),
-:where(.ic-banner *::after) {
+:where(.ic-banner *)::before,
+:where(.ic-banner *)::after {
 	box-sizing: inherit;
 }
 
@@ -121,7 +127,7 @@
 /* Switch: a styled checkbox (role="switch"). */
 :where(.ic-switch) {
 	appearance: none;
-	background: rgb(255 255 255 / 25%);
+	background: var(--ic-switch-bg);
 	border-radius: 999px;
 	cursor: pointer;
 	flex: none;
@@ -132,8 +138,8 @@
 	width: 50px;
 }
 
-:where(.ic-switch::after) {
-	background: #fff;
+:where(.ic-switch)::after {
+	background: var(--ic-switch-knob);
 	border-radius: 50%;
 	content: "";
 	height: 22px;
@@ -145,11 +151,11 @@
 }
 
 :where(.ic-switch:checked) {
-	background: var(--ic-primary-bg);
+	background: var(--ic-switch-checked-bg);
 }
 
-:where(.ic-switch:checked::after) {
-	background: var(--ic-primary-text);
+:where(.ic-switch:checked)::after {
+	background: var(--ic-switch-checked-knob);
 	transform: translateX(22px);
 }
 
