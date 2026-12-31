@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.5.0\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: Norwegian Bokmål <nb@li.org>\n"
@@ -13,37 +14,82 @@ msgstr ""
 
 msgid "We use cookies"
 msgstr "Vi bruker informasjonskapsler"
+
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr "Vi bruker nødvendige informasjonskapsler for at nettstedet skal fungere. Med ditt samtykke bruker vi også analyse- og markedsføringskapsler for å forstå hvordan nettstedet brukes og vise relevante annonser. Du kan når som helst endre valget ditt i innstillingene for informasjonskapsler."
+
 msgid "Accept all"
 msgstr "Godta alle"
+
 msgid "Reject all"
 msgstr "Avvis alle"
+
 msgid "Settings"
 msgstr "Innstillinger"
+
 msgid "Save choices"
 msgstr "Lagre valgene"
+
 msgid "Allow all"
 msgstr "Tillat alle"
+
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr "Vi respekterer personvernet ditt. Velg hvilke informasjonskapsler vi kan bruke; du kan endre dette når som helst."
+
 msgid "Privacy policy"
 msgstr "Personvernerklæring"
+
 msgid "Necessary"
 msgstr "Nødvendige"
+
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr "Nødvendige for at nettstedet skal fungere: handlekurv, innlogging, sikkerhet og dette valget. Alltid på."
+
 msgid "Preferences"
 msgstr "Preferanser"
+
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Husker innstillingene dine, for eksempel nylig viste produkter."
+
 msgid "Analytics"
 msgstr "Analyse"
+
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Statistikk som hjelper oss med å forbedre nettstedet, for eksempel Google Analytics."
+
 msgid "Marketing"
 msgstr "Markedsføring"
+
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Annonser og remarketing, for eksempel Google Ads eller Meta."
+
 msgid "Always on"
 msgstr "Alltid på"
+
+msgid "We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used. You can change your choice at any time in cookie settings."
+msgstr "Vi bruker nødvendige informasjonskapsler for at nettstedet skal fungere. Med ditt samtykke bruker vi også analysekapsler for å forstå hvordan nettstedet brukes. Du kan når som helst endre valget ditt i innstillingene for informasjonskapsler."
+
+msgid "We use necessary cookies to run the site. With your consent we also use marketing cookies to show relevant ads. You can change your choice at any time in cookie settings."
+msgstr "Vi bruker nødvendige informasjonskapsler for at nettstedet skal fungere. Med ditt samtykke bruker vi også markedsføringskapsler for å vise relevante annonser. Du kan når som helst endre valget ditt i innstillingene for informasjonskapsler."
+
+msgid "We use necessary cookies to run the site. With your consent we also use optional cookies. You can change your choice at any time in cookie settings."
+msgstr "Vi bruker nødvendige informasjonskapsler for at nettstedet skal fungere. Med ditt samtykke bruker vi også valgfrie informasjonskapsler. Du kan når som helst endre valget ditt i innstillingene for informasjonskapsler."
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "Cookie settings"
+msgstr "Innstillinger for informasjonskapsler"
+
+#. translators: 1: date, 2: random consent ID.
+#, php-format
+msgid "Your choice from %1$s, ID: %2$s"
+msgstr "Valget ditt fra %1$s, ID: %2$s"
+
+#. translators: %s: service name, e.g. YouTube.
+#, php-format
+msgid "This content comes from %s, which may set cookies. We load it only with your consent."
+msgstr "Dette innholdet kommer fra %s, som kan sette informasjonskapsler. Vi laster det bare inn med ditt samtykke."
+
+msgid "Show content"
+msgstr "Vis innhold"
