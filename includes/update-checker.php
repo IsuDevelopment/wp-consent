@@ -104,10 +104,13 @@ function register_update_checker(): void {
 		'isudev-consent'
 	);
 
+	// Only a release that carries our ZIP. Otherwise the library falls back to the newest tag or the branch: GitHub's
+	// source archive, which has no vendor/, so the site would never hear of an update again.
+	$checker->addFilter( 'vcs_update_detection_strategies', static fn( array $strategies ): array => \array_intersect_key( $strategies, [ 'latest_release' => true ] ) );
+
 	if ( \method_exists( $checker, 'getVcsApi' ) ) {
 		$vcs_api = $checker->getVcsApi();
 		if ( \is_object( $vcs_api ) && \method_exists( $vcs_api, 'enableReleaseAssets' ) ) {
-			// Only the built ZIP: without it GitHub's source archive would be installed, which has no vendor/.
 			$vcs_api->enableReleaseAssets( '/isudev-consent-[\d.]+\.zip$/', $vcs_api::REQUIRE_RELEASE_ASSETS );
 		}
 	}

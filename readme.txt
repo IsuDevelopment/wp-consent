@@ -63,6 +63,7 @@ Download `isudev-consent.zip` from the GitHub releases page and install it as a 
 
 = 1.5.0 =
 * Fixed updates: installs from the release ZIP never offered a new version. Update to 1.5.0 by uploading the ZIP once; later versions arrive by themselves.
+* Fixed updates falling back to GitHub's incomplete source archive when a release has no ZIP attached.
 * Fixed withdrawing consent: known cookies are deleted and the page reloads, so running scripts stop.
 * Fixed the consent log losing entries on busy sites and behind proxies such as Cloudflare (limit of 20 per 10 minutes per network).
 * Fixed the privacy policy link being unreadable on themes that set a link colour, and buttons of both layers showing on themes that style `button`.
