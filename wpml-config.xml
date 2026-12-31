@@ -1,0 +1,21 @@
+<wpml-config>
+	<!-- Texts typed in Settings → Cookies become translatable in WPML and Polylang. -->
+	<admin-texts>
+		<key name="isudev_consent">
+			<key name="title" />
+			<key name="message" />
+			<key name="category_texts">
+				<key name="*">
+					<key name="name" />
+					<key name="desc" />
+				</key>
+			</key>
+			<key name="custom_categories">
+				<key name="*">
+					<key name="name" />
+					<key name="desc" />
+				</key>
+			</key>
+		</key>
+	</admin-texts>
+</wpml-config>

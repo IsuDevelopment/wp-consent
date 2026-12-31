@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.5.0\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -13,37 +14,82 @@ msgstr ""
 
 msgid "We use cookies"
 msgstr "Ми використовуємо файли cookie"
+
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr "Ми використовуємо необхідні файли cookie для роботи сайту. За вашою згодою ми також використовуємо аналітичні та маркетингові файли cookie, щоб розуміти, як використовується сайт, і показувати релевантну рекламу. Ви можете будь-коли змінити свій вибір у налаштуваннях cookie."
+
 msgid "Accept all"
 msgstr "Прийняти всі"
+
 msgid "Reject all"
 msgstr "Відхилити всі"
+
 msgid "Settings"
 msgstr "Налаштування"
+
 msgid "Save choices"
 msgstr "Зберегти вибір"
+
 msgid "Allow all"
 msgstr "Дозволити всі"
+
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr "Ми поважаємо вашу приватність. Виберіть, які файли cookie ми можемо використовувати; ви можете змінити це будь-коли."
+
 msgid "Privacy policy"
 msgstr "Політика конфіденційності"
+
 msgid "Necessary"
 msgstr "Необхідні"
+
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr "Необхідні для роботи сайту: кошик, вхід, безпека та збереження цього вибору. Завжди ввімкнені."
+
 msgid "Preferences"
 msgstr "Уподобання"
+
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Запам’ятовують ваші налаштування, наприклад нещодавно переглянуті товари."
+
 msgid "Analytics"
 msgstr "Аналітичні"
+
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Статистика, яка допомагає нам покращувати сайт, наприклад Google Analytics."
+
 msgid "Marketing"
 msgstr "Маркетингові"
+
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Реклама та ремаркетинг, наприклад Google Ads або Meta."
+
 msgid "Always on"
 msgstr "Завжди ввімкнено"
+
+msgid "We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used. You can change your choice at any time in cookie settings."
+msgstr "Ми використовуємо необхідні файли cookie для роботи сайту. За вашою згодою ми також використовуємо аналітичні файли cookie, щоб розуміти, як використовується сайт. Ви можете будь-коли змінити свій вибір у налаштуваннях cookie."
+
+msgid "We use necessary cookies to run the site. With your consent we also use marketing cookies to show relevant ads. You can change your choice at any time in cookie settings."
+msgstr "Ми використовуємо необхідні файли cookie для роботи сайту. За вашою згодою ми також використовуємо маркетингові файли cookie, щоб показувати релевантну рекламу. Ви можете будь-коли змінити свій вибір у налаштуваннях cookie."
+
+msgid "We use necessary cookies to run the site. With your consent we also use optional cookies. You can change your choice at any time in cookie settings."
+msgstr "Ми використовуємо необхідні файли cookie для роботи сайту. За вашою згодою ми також використовуємо необов’язкові файли cookie. Ви можете будь-коли змінити свій вибір у налаштуваннях cookie."
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Cookie settings"
+msgstr "Налаштування cookie"
+
+#. translators: 1: date, 2: random consent ID.
+#, php-format
+msgid "Your choice from %1$s, ID: %2$s"
+msgstr "Ваш вибір від %1$s, ID: %2$s"
+
+#. translators: %s: service name, e.g. YouTube.
+#, php-format
+msgid "This content comes from %s, which may set cookies. We load it only with your consent."
+msgstr "Цей вміст надходить із %s, який може встановлювати файли cookie. Ми завантажуємо його лише за вашою згодою."
+
+msgid "Show content"
+msgstr "Показати вміст"

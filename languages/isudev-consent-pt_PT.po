@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.5.0\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: Portuguese <pt@li.org>\n"
@@ -13,37 +14,82 @@ msgstr ""
 
 msgid "We use cookies"
 msgstr "Utilizamos cookies"
+
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr "Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, também utilizamos cookies analíticos e de marketing para compreender como o site é utilizado e apresentar anúncios relevantes. Pode alterar a sua escolha a qualquer momento nas definições de cookies."
+
 msgid "Accept all"
 msgstr "Aceitar tudo"
+
 msgid "Reject all"
 msgstr "Rejeitar tudo"
+
 msgid "Settings"
 msgstr "Definições"
+
 msgid "Save choices"
 msgstr "Guardar escolhas"
+
 msgid "Allow all"
 msgstr "Permitir tudo"
+
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr "Respeitamos a sua privacidade. Escolha quais os cookies que podemos utilizar; pode alterar esta escolha a qualquer momento."
+
 msgid "Privacy policy"
 msgstr "Política de privacidade"
+
 msgid "Necessary"
 msgstr "Necessários"
+
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr "Necessários para o funcionamento do site: carrinho, início de sessão, segurança e esta escolha. Sempre ativos."
+
 msgid "Preferences"
 msgstr "Preferências"
+
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Memorizam as suas definições, por exemplo artigos vistos recentemente."
+
 msgid "Analytics"
 msgstr "Analíticos"
+
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Estatísticas que nos ajudam a melhorar o site, por exemplo Google Analytics."
+
 msgid "Marketing"
 msgstr "Marketing"
+
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Anúncios e remarketing, por exemplo Google Ads ou Meta."
+
 msgid "Always on"
 msgstr "Sempre ativos"
+
+msgid "We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used. You can change your choice at any time in cookie settings."
+msgstr "Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, também utilizamos cookies analíticos para compreender como o site é utilizado. Pode alterar a sua escolha a qualquer momento nas definições de cookies."
+
+msgid "We use necessary cookies to run the site. With your consent we also use marketing cookies to show relevant ads. You can change your choice at any time in cookie settings."
+msgstr "Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, também utilizamos cookies de marketing para apresentar anúncios relevantes. Pode alterar a sua escolha a qualquer momento nas definições de cookies."
+
+msgid "We use necessary cookies to run the site. With your consent we also use optional cookies. You can change your choice at any time in cookie settings."
+msgstr "Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, também utilizamos cookies opcionais. Pode alterar a sua escolha a qualquer momento nas definições de cookies."
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Cookie settings"
+msgstr "Definições de cookies"
+
+#. translators: 1: date, 2: random consent ID.
+#, php-format
+msgid "Your choice from %1$s, ID: %2$s"
+msgstr "A sua escolha de %1$s, ID: %2$s"
+
+#. translators: %s: service name, e.g. YouTube.
+#, php-format
+msgid "This content comes from %s, which may set cookies. We load it only with your consent."
+msgstr "Este conteúdo provém de %s, que pode definir cookies. Só o carregamos com o seu consentimento."
+
+msgid "Show content"
+msgstr "Mostrar conteúdo"

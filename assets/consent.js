@@ -3,6 +3,8 @@
  * first-party cookie, updates Google Consent Mode, pushes `consent_update` to the dataLayer, runs
  * `<script type="text/plain" data-consent="analytics|marketing|preferences|<custom id>">` once allowed, logs the
  * choice and fires `isudev-consent:ready` (stored choice) / `isudev-consent:change` (new choice) on `window`.
+ * Embeds held back by the server (`<iframe data-consent data-consent-src>`) get a placeholder until allowed.
+ * Withdrawing a category deletes its known cookies and reloads the page, the only way to stop scripts already running.
  * Re-open: any `a[href="#cookie-settings"]` or `[data-consent-open]`, or `window.isudevConsentApi.open()`.
  */
 (() => {
@@ -17,6 +19,13 @@
 
 	cfg.categories.forEach((cat) => (KEYS[cat.id] = cat.key));
 	const t = cfg.texts;
+	const preview = new URLSearchParams(window.location.search).has('isudev-consent-preview');
+	// Cookies of common tools by category key, deleted when the visitor withdraws it.
+	const TRACES = {
+		a: /^(_ga|_gid|_gat|_dc_gtm_|_hj|_clck|_clsk|_pk_)/,
+		m: /^(_fbp|_fbc|_gcl_|_gac_|_ttp|_uet|_pin_|_ttclid)/,
+	};
+	const OPENERS = 'a[href$="#cookie-settings"], [data-consent-open]:not(.ic-embed *)';
 	let root = null;
 	let lastFocus = null;
 
@@ -52,6 +61,117 @@
 		return consent;
 	};
 
+	const allows = (c, category) => category === 'necessary' || !!c?.[KEYS[category]];
+
+	// Release snippets marked with their category, in page order: an external file loads before the next one runs, so
+	// inline code can use it (unless it is `async`). `data-type` keeps e.g. "module".
+	const runScripts = async (c) => {
+		for (const el of document.querySelectorAll('script[type="text/plain"][data-consent]')) {
+			if (!allows(c, el.dataset.consent)) {
+				continue;
+			}
+
+			const s = document.createElement('script');
+
+			[...el.attributes].forEach((a) => a.name !== 'type' && s.setAttribute(a.name, a.value));
+			if (el.dataset.type) {
+				s.type = el.dataset.type;
+			}
+			if (el.nonce) {
+				s.nonce = el.nonce;
+			}
+			s.text = el.text;
+
+			const wait =
+				s.hasAttribute('src') &&
+				!s.hasAttribute('async') &&
+				new Promise((resolve) => {
+					s.onload = resolve;
+					s.onerror = resolve;
+				});
+
+			el.replaceWith(s);
+			await wait;
+		}
+	};
+
+	const loadEmbed = (frame) => {
+		frame.src = frame.dataset.consentSrc;
+		frame.removeAttribute('data-consent-src');
+		frame.style.removeProperty('display');
+		frame.previousElementSibling?.matches('.ic-embed') && frame.previousElementSibling.remove();
+	};
+
+	// A placeholder of the same size takes the frame's place, so nothing jumps when the content loads.
+	const renderEmbeds = (c) => {
+		document.querySelectorAll('iframe[data-consent-src]').forEach((frame) => {
+			if (allows(c, frame.dataset.consent)) {
+				loadEmbed(frame);
+				return;
+			}
+			if (frame.previousElementSibling?.matches('.ic-embed')) {
+				return;
+			}
+
+			const showBtn = el('button', { type: 'button', class: 'ic-btn is-primary', text: t.embed_show });
+			const box = el('div', { class: ('ic-embed ' + cfg.look).trim(), style: cfg.style }, [
+				el('p', { class: 'ic-embed-text', text: t.embed.replace('%s', frame.dataset.consentService || '') }),
+				el('div', { class: 'ic-embed-actions' }, [
+					showBtn,
+					el('button', { type: 'button', class: 'ic-btn', 'data-consent-open': '', text: t.reopen }),
+				]),
+			]);
+
+			// Responsive wrappers position the frame absolutely; otherwise copy its size.
+			if (window.getComputedStyle(frame).position === 'absolute') {
+				box.classList.add('is-cover');
+			} else {
+				const { width, height } = frame.getBoundingClientRect();
+
+				box.style.maxWidth = width ? width + 'px' : '';
+				box.style.minHeight = (height || 200) + 'px';
+			}
+
+			showBtn.addEventListener('click', () => {
+				loadEmbed(frame);
+				frame.tabIndex = -1;
+				frame.focus();
+			});
+			frame.before(box);
+			frame.style.display = 'none';
+			loadCss();
+		});
+	};
+
+	// WP Consent API plugin (Site Kit, WooCommerce…): its cookies must follow this choice, also when it expired.
+	const syncConsentApi = (c) => {
+		if (!window.wp_set_consent || !window.consent_api) {
+			return;
+		}
+
+		const set = (category, on) => window.wp_set_consent(category, on ? 'allow' : 'deny');
+
+		window.wp_consent_type = 'optin';
+		set('functional', true);
+		set('preferences', c.p);
+		set('statistics', c.a);
+		set('statistics-anonymous', c.a);
+		set('marketing', c.m);
+	};
+
+	const deleteTraces = (keys) => {
+		const labels = window.location.hostname.split('.');
+		const domains = ['', ...labels.map((_, i) => ';domain=' + labels.slice(i).join('.'))];
+
+		document.cookie.split('; ').forEach((pair) => {
+			const name = pair.split('=')[0];
+
+			if (keys.some((key) => TRACES[key]?.test(name))) {
+				domains.forEach((domain) => (document.cookie = name + '=;path=/;max-age=0' + domain));
+			}
+		});
+	};
+
 	// fromHead: the head script already sent the update, only announce it and release snippets.
 	const apply = (c, fromHead = false, action = null) => {
 		const consent = toConsent(c);
@@ -79,16 +199,10 @@
 			consent,
 		});
 
-		// Deferred third-party snippets marked with their category.
-		document.querySelectorAll('script[type="text/plain"][data-consent]').forEach((el) => {
-			if (c[KEYS[el.dataset.consent]]) {
-				const s = document.createElement('script');
-
-				[...el.attributes].forEach((a) => a.name !== 'type' && s.setAttribute(a.name, a.value));
-				s.text = el.text;
-				el.replaceWith(s);
-			}
-		});
+		syncConsentApi(c);
+		window.isudevConsentGtm?.(c);
+		runScripts(c);
+		renderEmbeds(c);
 
 		window.dispatchEvent(
 			new CustomEvent(fromHead ? 'isudev-consent:ready' : 'isudev-consent:change', {
@@ -98,7 +212,13 @@
 	};
 
 	const save = (c, action) => {
+		if (preview) {
+			hide();
+			return;
+		}
+
 		const prev = read();
+		const withdrawn = Object.keys(prev?.c || {}).filter((key) => prev.c[key] && !c[key]);
 		const state = { v: cfg.version, t: Date.now(), id: prev?.id || uuid(), c };
 
 		document.cookie =
@@ -124,6 +244,14 @@
 		}
 
 		hide();
+
+		if (withdrawn.length) {
+			deleteTraces(withdrawn);
+			window.location.reload();
+			return;
+		}
+
+		showReopen();
 	};
 
 	const all = (on) => {
@@ -137,7 +265,7 @@
 	const el = (tag, props = {}, children = []) => {
 		const node = document.createElement(tag);
 
-		Object.entries(props).forEach(([k, v]) => (k === 'text' ? (node.textContent = v) : node.setAttribute(k, v)));
+		Object.entries(props).forEach(([k, v]) => (k === 'text' ? (node.textContent = v) : v !== undefined && node.setAttribute(k, v)));
 		children.forEach((child) => child && node.append(child));
 
 		return node;
@@ -157,10 +285,31 @@
 			document.head.append(link);
 		});
 
+	// Small button that brings the settings back, only when the page has no such link of its own.
+	const showReopen = async () => {
+		if (!cfg.reopen || !cfg.categories.length || document.querySelector(OPENERS)) {
+			return;
+		}
+
+		await loadCss();
+		document.body.append(
+			el('button', {
+				type: 'button',
+				class: ('ic-reopen ' + cfg.look).trim(),
+				style: cfg.style,
+				'data-consent-open': '',
+				text: t.reopen,
+			})
+		);
+	};
+
 	// Layer 1: message + Settings / Reject / Accept (same size; Accept is the filled one). Layer 2 (settings):
 	// categories with switches + Reject / Save / Allow all. Reject stays on both layers (EDPB: as easy as accepting).
 	const build = (openSettings) => {
-		const current = read()?.c || {};
+		const state = read();
+		const current = state?.c || {};
+		// Closing without a choice is not consent, so × and Escape exist only when there is nothing left to choose.
+		const closable = !!state || preview || !cfg.categories.length;
 		const option = (cat, locked) => {
 			const id = 'ic-' + cat.id;
 			const head = el('div', { class: 'ic-option-head' }, [
@@ -190,23 +339,33 @@
 			]);
 		};
 
+		const policy = () => (cfg.policy ? el('a', { href: cfg.policy, text: t.policy }) : null);
 		const settings = el('div', { class: 'ic-settings', id: 'ic-settings' }, [
-			el('p', { class: 'ic-intro', text: t.intro }),
+			el('p', { class: 'ic-intro', text: t.intro + ' ' }, [policy()]),
 			option({ id: 'necessary', name: t.necessary, desc: t.necessary_d }, true),
 			...cfg.categories.map((cat) => option(cat, false)),
+			// The ID lets a visitor ask about, and the owner find, this entry in the consent log.
+			state &&
+				el('p', {
+					class: 'ic-record',
+					text: t.record
+						.replace('%1$s', new Date(state.t).toLocaleDateString(document.documentElement.lang || undefined))
+						.replace('%2$s', state.id),
+				}),
 		]);
-		const button = (text, primary) =>
-			el('button', { type: 'button', class: primary ? 'ic-btn is-primary' : 'ic-btn', text });
-		const toggle = button(t.settings, false);
-		const reject = button(t.reject, false);
-		const saveBtn = button(t.save, false);
-		const accept = button(t.accept, true);
-		const allow = button(t.allow_all, true);
+		const button = (text, name) => el('button', { type: 'button', class: 'ic-btn ' + name, text });
+		const toggle = button(t.settings, 'ic-toggle');
+		const reject = button(t.reject, 'ic-reject');
+		const saveBtn = button(t.save, 'ic-save');
+		const accept = button(t.accept, 'is-primary');
+		const allow = button(t.allow_all, 'is-primary');
+		const message = el('p', { class: 'ic-text', id: 'ic-text', text: t.message + ' ' }, [policy()]);
 
 		toggle.setAttribute('aria-controls', 'ic-settings');
 
 		const setLayer = (open) => {
 			settings.hidden = !open;
+			message.hidden = open;
 			toggle.hidden = open;
 			accept.hidden = open;
 			saveBtn.hidden = !open;
@@ -231,16 +390,15 @@
 		allow.addEventListener('click', () => save(all(true), 'accept_all'));
 		reject.addEventListener('click', () => save(all(false), 'reject_all'));
 
-		const message = el('p', { class: 'ic-text', id: 'ic-text', text: t.message + ' ' });
+		const close = closable && el('button', { type: 'button', class: 'ic-close', 'aria-label': t.close, text: '×' });
 
-		if (cfg.policy) {
-			message.append(el('a', { href: cfg.policy, text: t.policy }));
-		}
+		close && close.addEventListener('click', hide);
 
-		return el(
+		const banner = el(
 			'div',
 			{
-				class: 'ic-banner',
+				class: ('ic-banner ' + cfg.look).trim(),
+				style: cfg.style,
 				role: 'dialog',
 				'aria-modal': 'false',
 				'aria-labelledby': 'ic-title',
@@ -248,24 +406,36 @@
 			},
 			[
 				el('div', { class: 'ic-inner' }, [
+					close,
 					el('p', { class: 'ic-title', id: 'ic-title', text: t.title }),
 					message,
 					settings,
-					el('div', { class: 'ic-actions' }, [toggle, reject, saveBtn, accept, allow]),
+					cfg.categories.length
+						? el('div', { class: 'ic-actions' }, [toggle, reject, saveBtn, accept, allow])
+						: null,
 				]),
 			]
 		);
+
+		banner.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && closable) {
+				hide();
+			}
+		});
+
+		return banner;
 	};
 
 	const show = async (openSettings = false, focus = false) => {
 		await loadCss();
 		hide();
-		lastFocus = focus ? document.body.ownerDocument.activeElement : null;
+		lastFocus = focus ? document.activeElement : null;
 		root = build(openSettings);
-		document.body.append(root);
+		// First in the page: the banner covers content, so the keyboard has to reach it first.
+		document.body.prepend(root);
 
 		if (focus) {
-			root.querySelector(openSettings ? 'input:not(:disabled), button' : 'button')?.focus();
+			(root.querySelector('input') || root.querySelector('button'))?.focus({ preventScroll: true });
 		}
 	};
 
@@ -292,7 +462,7 @@
 
 			return s ? toConsent(s.c || {}) : null;
 		},
-		has: (category) => !!read()?.c?.[KEYS[category]],
+		has: (category) => allows(read()?.c, category),
 		open: () => show(true, true),
 	};
 
@@ -300,7 +470,17 @@
 
 	if (stored) {
 		apply(stored.c || {}, true);
+		showReopen();
 	} else {
+		// An old "allow" of the WP Consent API must not outlive an expired choice or a raised policy version.
+		if (window.consent_api && document.cookie.includes(window.consent_api.cookie_prefix + '_')) {
+			syncConsentApi({});
+		}
+		runScripts({});
+		renderEmbeds({});
+	}
+
+	if (preview || (!stored && cfg.categories.length)) {
 		show();
 	}
 })();

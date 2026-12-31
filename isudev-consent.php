@@ -3,7 +3,7 @@
  * Plugin Name:       IsuDev Consent
  * Plugin URI:        https://github.com/IsuDevelopment/wp-consent
  * Description:       Lightweight cookie consent banner: Google Consent Mode v2, equal Accept/Reject, categories, consent log. No external scripts; CSS loads only when the banner shows.
- * Version:           1.4.1
+ * Version:           1.5.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            IsuDev
@@ -22,7 +22,7 @@ namespace IsuDev\Consent;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '1.4.1';
+const VERSION     = '1.5.0';
 const FILE        = __FILE__;
 const PLUGIN_FILE = __FILE__;
 
@@ -41,4 +41,17 @@ if ( \function_exists( __NAMESPACE__ . '\\register_update_checker' ) ) {
 	\call_user_func( __NAMESPACE__ . '\\register_update_checker' );
 }
 
-\register_activation_hook( FILE, __NAMESPACE__ . '\\install_log_table' );
+\register_activation_hook(
+	FILE,
+	static function (): void {
+		install_defaults(); // Before the table: it checks whether the plugin ran here before.
+		install_log_table();
+	}
+);
+
+\register_deactivation_hook(
+	FILE,
+	static function (): void {
+		\wp_clear_scheduled_hook( PRUNE_HOOK );
+	}
+);

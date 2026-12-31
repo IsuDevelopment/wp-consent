@@ -46,7 +46,53 @@ function print_head(): void {
 		. '(function(){var m=document.cookie.match(/(?:^|; )' . COOKIE . '=([^;]+)/);if(!m)return;try{var s=JSON.parse(decodeURIComponent(m[1]));if(s.v!==' . (int) $version . ")return;var c=s.c||{},g=function(x){return x?'granted':'denied'};"
 		. "gtag('consent','update',{functionality_storage:g(c.p),personalization_storage:g(c.p),analytics_storage:g(c.a),ad_storage:g(c.m),ad_user_data:g(c.m),ad_personalization:g(c.m)});window.isudevConsent=s;}catch(e){}})();";
 
-	\printf( "<script id=\"isudev-consent-mode\">%s</script>\n", $script ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static script, integer version.
+	print_inline_script( $script, 'isudev-consent-mode' );
+}
+
+/**
+ * Print a script that has to run where it stands: the attributes keep Cloudflare Rocket Loader, LiteSpeed Cache and
+ * similar optimisers from delaying it past the tags it controls.
+ *
+ * @param string $script Script made of static code and validated values.
+ * @param string $id     Element ID.
+ * @return void
+ */
+function print_inline_script( string $script, string $id ): void {
+	\wp_print_inline_script_tag(
+		$script,
+		[
+			'id'               => $id,
+			'data-cfasync'     => 'false',
+			'data-no-optimize' => '1',
+			'data-no-defer'    => '1',
+		]
+	);
+}
+
+/**
+ * Colours chosen in the settings as a style attribute; empty = the stylesheet tokens (theme overrides) decide.
+ *
+ * @param string $accent Hex colour or ''.
+ * @return string
+ */
+function accent_style( string $accent ): string {
+	if ( ! \preg_match( '/^#(?:[0-9a-f]{3}){1,2}$/i', $accent ) ) {
+		return '';
+	}
+
+	$hex = \strlen( $accent ) === 4 ? \preg_replace( '/[0-9a-f]/i', '$0$0', $accent ) : $accent;
+
+	// WCAG relative luminance: pick the text colour with the higher contrast.
+	$channels  = \array_map(
+		static function ( string $part ): float {
+			$value = \hexdec( $part ) / 255;
+			return $value <= 0.03928 ? $value / 12.92 : ( ( $value + 0.055 ) / 1.055 ) ** 2.4;
+		},
+		\str_split( \substr( (string) $hex, 1 ), 2 )
+	);
+	$luminance = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+
+	return '--ic-primary-bg:' . $accent . ';--ic-primary-text:' . ( $luminance > 0.179 ? '#000000' : '#ffffff' );
 }
 
 /**
@@ -82,6 +128,9 @@ function enqueue(): void {
 				'days'       => $settings['days'],
 				'categories' => get_categories(),
 				'texts'      => get_texts(),
+				'look'       => \trim( ( 'light' === $settings['theme'] ? 'is-light ' : '' ) . ( 'box' === $settings['position'] ? 'is-box' : '' ) ),
+				'style'      => accent_style( $settings['accent'] ),
+				'reopen'     => $settings['float_button'],
 				'policy'     => $privacy && 'publish' === \get_post_status( $privacy ) ? (string) \get_permalink( $privacy ) : '',
 				'css'        => \plugins_url( 'assets/consent.css', FILE ) . '?ver=' . VERSION,
 				'log'        => \esc_url_raw( \rest_url( 'isudev-consent/v1/log' ) ),

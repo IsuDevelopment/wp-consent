@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.5.0\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -13,37 +14,82 @@ msgstr ""
 
 msgid "We use cookies"
 msgstr "Vi använder kakor"
+
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr "Vi använder nödvändiga kakor för att webbplatsen ska fungera. Med ditt samtycke använder vi även analys- och marknadsföringskakor för att förstå hur webbplatsen används och visa relevanta annonser. Du kan när som helst ändra ditt val i cookie-inställningarna."
+
 msgid "Accept all"
 msgstr "Acceptera alla"
+
 msgid "Reject all"
 msgstr "Avvisa alla"
+
 msgid "Settings"
 msgstr "Inställningar"
+
 msgid "Save choices"
 msgstr "Spara val"
+
 msgid "Allow all"
 msgstr "Tillåt alla"
+
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr "Vi respekterar din integritet. Välj vilka kakor vi får använda; du kan ändra detta när som helst."
+
 msgid "Privacy policy"
 msgstr "Integritetspolicy"
+
 msgid "Necessary"
 msgstr "Nödvändiga"
+
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr "Krävs för att webbplatsen ska fungera: kundvagn, inloggning, säkerhet och detta val. Alltid på."
+
 msgid "Preferences"
 msgstr "Inställningar"
+
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Kommer ihåg dina inställningar, till exempel nyligen visade produkter."
+
 msgid "Analytics"
 msgstr "Analys"
+
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Statistik som hjälper oss att förbättra webbplatsen, till exempel Google Analytics."
+
 msgid "Marketing"
 msgstr "Marknadsföring"
+
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Annonser och remarketing, till exempel Google Ads eller Meta."
+
 msgid "Always on"
 msgstr "Alltid på"
+
+msgid "We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used. You can change your choice at any time in cookie settings."
+msgstr "Vi använder nödvändiga kakor för att webbplatsen ska fungera. Med ditt samtycke använder vi även analyskakor för att förstå hur webbplatsen används. Du kan när som helst ändra ditt val i cookie-inställningarna."
+
+msgid "We use necessary cookies to run the site. With your consent we also use marketing cookies to show relevant ads. You can change your choice at any time in cookie settings."
+msgstr "Vi använder nödvändiga kakor för att webbplatsen ska fungera. Med ditt samtycke använder vi även marknadsföringskakor för att visa relevanta annonser. Du kan när som helst ändra ditt val i cookie-inställningarna."
+
+msgid "We use necessary cookies to run the site. With your consent we also use optional cookies. You can change your choice at any time in cookie settings."
+msgstr "Vi använder nödvändiga kakor för att webbplatsen ska fungera. Med ditt samtycke använder vi även valfria kakor. Du kan när som helst ändra ditt val i cookie-inställningarna."
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Cookie settings"
+msgstr "Cookie-inställningar"
+
+#. translators: 1: date, 2: random consent ID.
+#, php-format
+msgid "Your choice from %1$s, ID: %2$s"
+msgstr "Ditt val från %1$s, ID: %2$s"
+
+#. translators: %s: service name, e.g. YouTube.
+#, php-format
+msgid "This content comes from %s, which may set cookies. We load it only with your consent."
+msgstr "Det här innehållet kommer från %s, som kan sätta kakor. Vi läser in det bara med ditt samtycke."
+
+msgid "Show content"
+msgstr "Visa innehåll"

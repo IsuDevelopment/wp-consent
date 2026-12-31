@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: IsuDev Consent 1.2.1\n"
+"Project-Id-Version: IsuDev Consent 1.5.0\n"
 "PO-Revision-Date: 2026-09-29 22:00+0200\n"
 "Last-Translator: IsuDev <hello@isudev.pl>\n"
 "Language-Team: French <fr@li.org>\n"
@@ -13,37 +14,82 @@ msgstr ""
 
 msgid "We use cookies"
 msgstr "Nous utilisons des cookies"
+
 msgid "We use necessary cookies to run the site. With your consent we also use analytics and marketing cookies to see how the site is used and to show relevant ads. You can change your choice at any time in cookie settings."
 msgstr "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre consentement, nous utilisons aussi des cookies analytiques et marketing pour comprendre l’utilisation du site et afficher des publicités pertinentes. Vous pouvez modifier votre choix à tout moment dans les paramètres des cookies."
+
 msgid "Accept all"
 msgstr "Tout accepter"
+
 msgid "Reject all"
 msgstr "Tout refuser"
+
 msgid "Settings"
 msgstr "Paramètres"
+
 msgid "Save choices"
 msgstr "Enregistrer les choix"
+
 msgid "Allow all"
 msgstr "Tout autoriser"
+
 msgid "We respect your privacy. Choose which cookies we may use; you can change it at any time."
 msgstr "Nous respectons votre vie privée. Choisissez les cookies que nous pouvons utiliser ; vous pouvez modifier ce choix à tout moment."
+
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
+
 msgid "Necessary"
 msgstr "Nécessaires"
+
 msgid "Required for the site to work: cart, login, security, this choice. Always on."
 msgstr "Nécessaires au fonctionnement du site : panier, connexion, sécurité et mémorisation de ce choix. Toujours actifs."
+
 msgid "Preferences"
 msgstr "Préférences"
+
 msgid "Remember your settings, e.g. recently viewed items."
 msgstr "Mémorisent vos paramètres, par exemple les articles récemment consultés."
+
 msgid "Analytics"
 msgstr "Analytiques"
+
 msgid "Statistics that help us improve the site, e.g. Google Analytics."
 msgstr "Des statistiques qui nous aident à améliorer le site, par exemple Google Analytics."
+
 msgid "Marketing"
 msgstr "Marketing"
+
 msgid "Ads and remarketing, e.g. Google Ads or Meta."
 msgstr "Publicités et remarketing, par exemple Google Ads ou Meta."
+
 msgid "Always on"
 msgstr "Toujours actifs"
+
+msgid "We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used. You can change your choice at any time in cookie settings."
+msgstr "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre consentement, nous utilisons aussi des cookies analytiques pour comprendre l’utilisation du site. Vous pouvez modifier votre choix à tout moment dans les paramètres des cookies."
+
+msgid "We use necessary cookies to run the site. With your consent we also use marketing cookies to show relevant ads. You can change your choice at any time in cookie settings."
+msgstr "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre consentement, nous utilisons aussi des cookies marketing pour afficher des publicités pertinentes. Vous pouvez modifier votre choix à tout moment dans les paramètres des cookies."
+
+msgid "We use necessary cookies to run the site. With your consent we also use optional cookies. You can change your choice at any time in cookie settings."
+msgstr "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre consentement, nous utilisons aussi des cookies facultatifs. Vous pouvez modifier votre choix à tout moment dans les paramètres des cookies."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Cookie settings"
+msgstr "Paramètres des cookies"
+
+#. translators: 1: date, 2: random consent ID.
+#, php-format
+msgid "Your choice from %1$s, ID: %2$s"
+msgstr "Votre choix du %1$s, ID : %2$s"
+
+#. translators: %s: service name, e.g. YouTube.
+#, php-format
+msgid "This content comes from %s, which may set cookies. We load it only with your consent."
+msgstr "Ce contenu provient de %s, qui peut déposer des cookies. Nous ne le chargeons qu’avec votre consentement."
+
+msgid "Show content"
+msgstr "Afficher le contenu"

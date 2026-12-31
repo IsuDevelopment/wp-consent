@@ -54,8 +54,12 @@ function print_gtm_head(): void {
 		return;
 	}
 
-	\printf(
-		"<script id=\"isudev-consent-gtm\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',%s);</script>\n",
-		\wp_json_encode( get_gtm_id() ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Validated ID, JSON-encoded.
-	);
+	$loader = "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer'," . \wp_json_encode( get_gtm_id() ) . ');';
+
+	// Basic mode: nothing is requested from Google until the visitor allows a category (consent.js calls the function).
+	if ( get_config()['gtm_after_consent'] ) {
+		$loader = 'window.isudevConsentGtm=function(c){for(var k in c)if(c[k]){window.isudevConsentGtm=function(){};' . $loader . 'return}};window.isudevConsent&&window.isudevConsentGtm(window.isudevConsent.c);';
+	}
+
+	print_inline_script( $loader, 'isudev-consent-gtm' );
 }
